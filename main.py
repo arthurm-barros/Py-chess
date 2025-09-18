@@ -1,7 +1,14 @@
 import pygame
 from pygame.locals import *
 from tabuleiro import Tabuleiro
-from pecas import Peca
+from pecas import (
+    Peao,
+    Torre,
+    Cavalo,
+    Bispo,
+    Dama,
+    Rei
+)
 
 pygame.init()
 
