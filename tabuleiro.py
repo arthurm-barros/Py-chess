@@ -7,22 +7,54 @@ class Tabuleiro:
         self.tela = tela
 
         self.LINHAS = self.COLUNAS = 8
-        self.COR1 = pygame.Color(255, 255, 255)
-        self.COR2 = pygame.Color(67, 36, 0)
+
+        self.COR1 = pygame.Color(255, 255, 255) # Casas claras
+        self.COR2 = pygame.Color(67, 36, 0) # Casas escuras
+        self.COR3 = pygame.Color(0, 127, 139) # Casas claras selecionadas
+        self.COR4 = pygame.Color(0, 101, 111) # Casas escuras selecionadas
+
+        self.casas = []
+
+        for linha in range(self.LINHAS):
+            for coluna in range(self.COLUNAS):
+                cor = 'clara' if (linha + coluna) % 2 == 0 else 'escura'
+                x = coluna * self.tamanho
+                y = linha * self.tamanho
+
+                self.casas.append({
+                    'nome': f'{"abcdefgh"[coluna]}{8 - linha}',
+                    'cor': cor,
+                    'posicao': (x, y),
+                    'selecionada': False
+                })
 
     def adicionar_texto(self, texto: str, posicao: tuple[int, int], cor: pygame.Color) -> None:
         fonte = pygame.font.SysFont('arial', 14, False, False)
         texto = fonte.render(texto, True, cor)
         self.tela.blit(texto, posicao)
 
-    def desenhar(self) -> None:
-        for linha in range(self.LINHAS):
-            for coluna in range(self.COLUNAS):
-                cor = self.COR1 if (linha + coluna) % 2 == 0 else self.COR2
-                x = coluna * self.tamanho
-                y = linha * self.tamanho
+    def obter_casa(self, nome: str) -> None:
+        for casa in self.casas:
+            if casa['nome'] == nome:
+                return casa
+            
+        raise Exception(f'O tabuleiro não possui uma casa chamada {nome}')
 
-                pygame.draw.rect(self.tela, cor, (x, y, self.tamanho, self.tamanho))
+    def desenhar(self) -> None:
+        for casa in self.casas:
+            if casa['cor'] == 'clara':
+                if casa['selecionada']:
+                    cor = self.COR3
+                else:
+                    cor = self.COR1
+
+            elif casa['cor'] == 'escura':
+                if casa['selecionada']:
+                    cor = self.COR4
+                else:
+                    cor = self.COR2
+
+            pygame.draw.rect(self.tela, cor, (casa['posicao'][0], casa['posicao'][1], self.tamanho, self.tamanho))
 
         for y in range(self.LINHAS):
             cor = self.COR2 if y % 2 == 0 else self.COR1
