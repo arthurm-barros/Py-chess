@@ -1,14 +1,6 @@
 import pygame
 from pygame.locals import *
 from tabuleiro import Tabuleiro
-from pecas import (
-    Peao,
-    Torre,
-    Cavalo,
-    Bispo,
-    Dama,
-    Rei
-)
 
 pygame.init()
 
@@ -17,8 +9,8 @@ TAMANHO_CASAS = 64
 tela = pygame.display.set_mode((TAMANHO_CASAS * 8, TAMANHO_CASAS * 8))
 pygame.display.set_caption('Py Chess')
 
-tabuleiro = Tabuleiro(TAMANHO_CASAS, tela)
 grupo_sprites = pygame.sprite.Group()
+tabuleiro = Tabuleiro(TAMANHO_CASAS, tela, grupo_sprites)
 
 while True:
     posicao_cursor = pygame.mouse.get_pos()

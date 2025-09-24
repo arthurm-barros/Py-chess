@@ -1,15 +1,15 @@
 import pygame
-from tabuleiro import Tabuleiro
 
 class Peca(pygame.sprite.Sprite):
-    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tela: pygame.Surface, x_imagem: int) -> None:
+    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, x_imagem: int, tabuleiro) -> None:
         super().__init__()
 
         self.cor = cor
         self.tamanho_casas = tamanho_casas
-        self.tela = tela
+        self.tabuleiro = tabuleiro
 
-        self.tabuleiro = Tabuleiro(self.tamanho_casas, self.tela)
+        self.selecionado = False
+
         self.casa = self.tabuleiro.obter_casa(nome_casa)
 
         self.conjunto_imagens = pygame.image.load('imagens.png')
@@ -21,42 +21,30 @@ class Peca(pygame.sprite.Sprite):
 
 
 class Peao(Peca):
-    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tela: pygame.Surface) -> None:
-        super().__init__(cor, nome_casa, tamanho_casas, tela, 0)
-
-        self.selecionado = False
+    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
+        super().__init__(cor, nome_casa, tamanho_casas, 0, tabuleiro)
 
 
 class Torre(Peca):
-    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tela: pygame.Surface) -> None:
-        super().__init__(cor, nome_casa, tamanho_casas, tela, 1)
-
-        self.selecionado = False
+    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
+        super().__init__(cor, nome_casa, tamanho_casas, 1, tabuleiro)
 
 
 class Cavalo(Peca):
-    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tela: pygame.Surface) -> None:
-        super().__init__(cor, nome_casa, tamanho_casas, tela, 2)
-
-        self.selecionado = False
+    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
+        super().__init__(cor, nome_casa, tamanho_casas, 2, tabuleiro)
 
 
 class Bispo(Peca):
-    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tela: pygame.Surface) -> None:
-        super().__init__(cor, nome_casa, tamanho_casas, tela, 3)
-
-        self.selecionado = False
+    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
+        super().__init__(cor, nome_casa, tamanho_casas, 3, tabuleiro)
 
 
 class Dama(Peca):
-    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tela: pygame.Surface) -> None:
-        super().__init__(cor, nome_casa, tamanho_casas, tela, 4)
-
-        self.selecionado = False
+    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
+        super().__init__(cor, nome_casa, tamanho_casas, 4, tabuleiro)
 
 
 class Rei(Peca):
-    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tela: pygame.Surface) -> None:
-        super().__init__(cor, nome_casa, tamanho_casas, tela, 5)
-
-        self.selecionado = False
+    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
+        super().__init__(cor, nome_casa, tamanho_casas, 5, tabuleiro)
