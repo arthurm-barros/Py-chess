@@ -65,14 +65,52 @@ class Tabuleiro:
             self.grupo_sprites.add(p)
 
         # Torres
-        for linha in [1, 8]:
-            b = Torre('branco', f'a{linha}', self.tamanho, self)
+        for coluna in ['a', 'h']:
+            b = Torre('branco', f'{coluna}1', self.tamanho, self)
             self.casas.append(b)
             self.grupo_sprites.add(b)
 
-            p = Torre('preto', f'h{linha}', self.tamanho, self)
+            p = Torre('preto', f'{coluna}8', self.tamanho, self)
             self.casas.append(p)
             self.grupo_sprites.add(p)
+
+        # Cavalos
+        for coluna in ['b', 'g']:
+            b = Cavalo('branco', f'{coluna}1', self.tamanho, self)
+            self.casas.append(b)
+            self.grupo_sprites.add(b)
+
+            p = Cavalo('preto', f'{coluna}8', self.tamanho, self)
+            self.casas.append(p)
+            self.grupo_sprites.add(p)
+
+        # Bispos
+        for coluna in ['c', 'f']:
+            b = Bispo('branco', f'{coluna}1', self.tamanho, self)
+            self.casas.append(b)
+            self.grupo_sprites.add(b)
+
+            p = Bispo('preto', f'{coluna}8', self.tamanho, self)
+            self.casas.append(p)
+            self.grupo_sprites.add(p)
+
+        # Damas
+        bama_branca = Dama('branco', f'd1', self.tamanho, self)
+        self.casas.append(bama_branca)
+        self.grupo_sprites.add(bama_branca)
+
+        dama_preta = Dama('preto', f'd8', self.tamanho, self)
+        self.casas.append(dama_preta)
+        self.grupo_sprites.add(dama_preta)
+
+        # Reis
+        rei_branco = Rei('branco', f'e1', self.tamanho, self)
+        self.casas.append(rei_branco)
+        self.grupo_sprites.add(rei_branco)
+
+        rei_branco = Dama('preto', f'e8', self.tamanho, self)
+        self.casas.append(rei_branco)
+        self.grupo_sprites.add(dama_preta)
 
     def desenhar(self) -> None:
         for casa in self.casas:
