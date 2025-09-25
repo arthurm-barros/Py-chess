@@ -12,8 +12,14 @@ pygame.display.set_caption('Py Chess')
 grupo_sprites = pygame.sprite.Group()
 tabuleiro = Tabuleiro(TAMANHO_CASAS, tela, grupo_sprites)
 
+jogador_turno = 'branco'
+
 while True:
     posicao_cursor = pygame.mouse.get_pos()
+
+    for casa in tabuleiro.casas:
+        if pygame.Rect(casa['posicao'][0], casa['posicao'][1], TAMANHO_CASAS, TAMANHO_CASAS).collidepoint(posicao_cursor):
+            casa_cursor = casa['nome']
 
     for event in pygame.event.get():
         if event.type == QUIT:
