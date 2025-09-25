@@ -12,14 +12,19 @@ pygame.display.set_caption('Py Chess')
 grupo_sprites = pygame.sprite.Group()
 tabuleiro = Tabuleiro(TAMANHO_CASAS, tela, grupo_sprites)
 
+peca_selecionada = None
 jogador_turno = 'branco'
 
+relogio = pygame.time.Clock()
+QPS = 340
+
 while True:
+    relogio.tick(QPS)
     posicao_cursor = pygame.mouse.get_pos()
 
     for casa in tabuleiro.casas:
         if pygame.Rect(casa['posicao'][0], casa['posicao'][1], TAMANHO_CASAS, TAMANHO_CASAS).collidepoint(posicao_cursor):
-            casa_cursor = casa['nome']
+            casa_cursor = casa
 
     for event in pygame.event.get():
         if event.type == QUIT:
@@ -36,9 +41,18 @@ while True:
             elif event.button == 1:
                 for casa in tabuleiro.casas:
                     casa['selecionada'] = False
+
+                if casa_cursor['peca']:
+                    if casa_cursor['peca'].cor == jogador_turno:
+                        peca_selecionada = casa_cursor['peca']
+
+                elif peca_selecionada:
+                    peca_selecionada.mover(casa_cursor['nome'])
+                    peca_selecionada = None
     
     tabuleiro.desenhar()
 
     grupo_sprites.draw(tela)
+    grupo_sprites.update()
 
     pygame.display.flip()

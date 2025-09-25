@@ -16,9 +16,24 @@ class Peca(pygame.sprite.Sprite):
         self.conjunto_imagens = pygame.image.load('imagens.png')
         self.image = self.conjunto_imagens.subsurface((32 * x_imagem, 0), (32, 32))
 
-        self.rect = self.image.get_rect()
-        self.rect.centerx = self.casa['posicao'][0] + self.tamanho_casas / 2
-        self.rect.centery = self.casa['posicao'][1] + self.tamanho_casas / 2
+        self.destino = None
+        self.VELOCIDADE = 8
+        self.obter_centro_casa = lambda casa: (casa['posicao'][0] + self.tamanho_casas / 2, casa['posicao'][1] + self.tamanho_casas / 2)
+
+    def update(self) -> None:
+        if self.destino:
+            if self.rect.centery > self.destino[1]:
+                self.rect.centery -= self.VELOCIDADE
+            elif self.rect.centery < self.destino[1]:
+                self.rect.centery += self.VELOCIDADE
+
+            if self.rect.centerx > self.destino[0]:
+                self.rect.centerx -= self.VELOCIDADE
+            elif self.rect.centerx < self.destino[0]:
+                self.rect.centerx += self.VELOCIDADE
+
+            if self.rect.center == self.destino:
+                self.destino = None
 
 
 class Peao(Peca):
@@ -37,16 +52,25 @@ class Peao(Peca):
                 nova_casa['peca'] = self
                 self.casa = nova_casa
 
+                self.destino = self.obter_centro_casa(nova_casa)
+                self.moveu = True
+
         # Lance normal
         else:
             if nova_casa['coluna'] == self.casa['coluna']:
                 if nova_casa['linha'] == self.casa['linha'] - 1:
                     nova_casa['peca'] = self
                     self.casa = nova_casa
+                    
+                    self.destino = self.obter_centro_casa(nova_casa)
+                    self.moveu = True
 
                 elif nova_casa['linha'] == self.casa['linha'] - 2 and not self.moveu:
                     nova_casa['peca'] = self
                     self.casa = nova_casa
+                    
+                    self.destino = self.obter_centro_casa(nova_casa)
+                    self.moveu = True
 
 
 class Torre(Peca):
