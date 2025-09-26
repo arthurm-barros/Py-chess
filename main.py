@@ -45,14 +45,21 @@ while True:
                 if casa_cursor['peca']:
                     if casa_cursor['peca'].cor == jogador_turno:
                         peca_selecionada = casa_cursor['peca']
+                    elif peca_selecionada:
+                        peca_selecionada.mover(casa_cursor['nome'])
+                        jogador_turno = 'branco' if jogador_turno == 'preto' else 'preto'
 
                 elif peca_selecionada:
                     peca_selecionada.mover(casa_cursor['nome'])
                     peca_selecionada = None
+
+                    jogador_turno = 'branco' if jogador_turno == 'preto' else 'preto'
     
     tabuleiro.desenhar()
 
     grupo_sprites.draw(tela)
     grupo_sprites.update()
+
+    print(peca_selecionada)
 
     pygame.display.flip()

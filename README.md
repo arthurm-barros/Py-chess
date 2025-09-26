@@ -1,5 +1,6 @@
 # Py-chess
 
 Créditos:
-- Chess.com
-- Lichess.org
+- https://chess.com
+- https://lichess.org
+- https://br.freepik.com/

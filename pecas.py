@@ -14,7 +14,12 @@ class Peca(pygame.sprite.Sprite):
         self.casa['peca'] = self
 
         self.conjunto_imagens = pygame.image.load('imagens.png')
-        self.image = self.conjunto_imagens.subsurface((32 * x_imagem, 0), (32, 32))
+        self.image = self.conjunto_imagens.subsurface((33 * x_imagem, ['branco', 'preto'].index(self.cor) * 33), (33, 33))
+        self.image = pygame.transform.scale(self.image, (54, 54))
+
+        self.rect = self.image.get_rect()
+        self.rect.centerx = self.casa['posicao'][0] + self.tamanho_casas / 2
+        self.rect.centery = self.casa['posicao'][1] + self.tamanho_casas / 2
 
         self.destino = None
         self.VELOCIDADE = 8
@@ -38,7 +43,7 @@ class Peca(pygame.sprite.Sprite):
 
 class Peao(Peca):
     def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
-        super().__init__(cor, nome_casa, tamanho_casas, 0, tabuleiro)
+        super().__init__(cor, nome_casa, tamanho_casas, 5, tabuleiro)
 
         self.moveu = False
 
@@ -47,7 +52,7 @@ class Peao(Peca):
         
         # Captura
         if nova_casa['peca']:
-            if nova_casa['coluna'] == self.casa['coluna'] - 1 and abs(nova_casa['coluna'] - self.casa['coluna']) == 1:
+            if nova_casa['linha'] == self.casa['linha'] - 1 and abs(nova_casa['coluna'] - self.casa['coluna']) == 1:
                 nova_casa['peca'].kill()
                 nova_casa['peca'] = self
                 self.casa = nova_casa
@@ -75,24 +80,24 @@ class Peao(Peca):
 
 class Torre(Peca):
     def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
-        super().__init__(cor, nome_casa, tamanho_casas, 1, tabuleiro)
+        super().__init__(cor, nome_casa, tamanho_casas, 4, tabuleiro)
 
 
 class Cavalo(Peca):
     def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
-        super().__init__(cor, nome_casa, tamanho_casas, 2, tabuleiro)
+        super().__init__(cor, nome_casa, tamanho_casas, 3, tabuleiro)
 
 
 class Bispo(Peca):
     def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
-        super().__init__(cor, nome_casa, tamanho_casas, 3, tabuleiro)
+        super().__init__(cor, nome_casa, tamanho_casas, 2, tabuleiro)
 
 
 class Dama(Peca):
     def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
-        super().__init__(cor, nome_casa, tamanho_casas, 4, tabuleiro)
+        super().__init__(cor, nome_casa, tamanho_casas, 1, tabuleiro)
 
 
 class Rei(Peca):
     def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
-        super().__init__(cor, nome_casa, tamanho_casas, 5, tabuleiro)
+        super().__init__(cor, nome_casa, tamanho_casas, 0, tabuleiro)
