@@ -47,40 +47,105 @@ class Peao(Peca):
 
         self.moveu = False
 
-    def mover(self, nome_nova_casa: str) -> None:
+    def mover(self, nome_nova_casa: str) -> bool:
         nova_casa = self.tabuleiro.obter_casa(nome_nova_casa)
         
-        # Captura
-        if nova_casa['peca']:
-            if nova_casa['linha'] == self.casa['linha'] - 1 and abs(nova_casa['coluna'] - self.casa['coluna']) == 1:
-                nova_casa['peca'].kill()
-                nova_casa['peca'] = self
-                self.casa = nova_casa
-
-                self.destino = self.obter_centro_casa(nova_casa)
-                self.moveu = True
-
-        # Lance normal
-        else:
-            if nova_casa['coluna'] == self.casa['coluna']:
-                if nova_casa['linha'] == self.casa['linha'] - 1:
+        if self.cor == 'branco':
+            # Captura
+            if nova_casa['peca']:
+                if nova_casa['linha'] == self.casa['linha'] - 1 and abs(nova_casa['coluna'] - self.casa['coluna']) == 1:
+                    nova_casa['peca'].kill()
                     nova_casa['peca'] = self
                     self.casa = nova_casa
-                    
+
                     self.destino = self.obter_centro_casa(nova_casa)
                     self.moveu = True
 
-                elif nova_casa['linha'] == self.casa['linha'] - 2 and not self.moveu:
+                    return True
+
+            # Lance normal
+            else:
+                if nova_casa['coluna'] == self.casa['coluna']:
+                    if nova_casa['linha'] == self.casa['linha'] - 1:
+                        nova_casa['peca'] = self
+                        self.casa = nova_casa
+                        
+                        self.destino = self.obter_centro_casa(nova_casa)
+                        self.moveu = True
+
+                        return True
+
+                    elif nova_casa['linha'] == self.casa['linha'] - 2 and not self.moveu:
+                        nova_casa['peca'] = self
+                        self.casa = nova_casa
+                        
+                        self.destino = self.obter_centro_casa(nova_casa)
+                        self.moveu = True
+
+                        return True
+
+        elif self.cor == 'preto':
+            # Captura
+            if nova_casa['peca']:
+                if nova_casa['linha'] == self.casa['linha'] + 1 and abs(nova_casa['coluna'] - self.casa['coluna']) == 1:
+                    nova_casa['peca'].kill()
                     nova_casa['peca'] = self
+                    self.casa['peca'] = None
                     self.casa = nova_casa
-                    
+
                     self.destino = self.obter_centro_casa(nova_casa)
                     self.moveu = True
+
+                    return True
+
+            # Lance normal
+            else:
+                if nova_casa['coluna'] == self.casa['coluna']:
+                    if nova_casa['linha'] == self.casa['linha'] + 1:
+                        nova_casa['peca'] = self
+                        self.casa['peca'] = None
+                        self.casa = nova_casa
+                        
+                        self.destino = self.obter_centro_casa(nova_casa)
+                        self.moveu = True
+
+                        return True
+
+                    elif nova_casa['linha'] == self.casa['linha'] + 2 and not self.moveu:
+                        nova_casa['peca'] = self
+                        self.casa['peca'] = None
+                        self.casa = nova_casa
+                        
+                        self.destino = self.obter_centro_casa(nova_casa)
+                        self.moveu = True
+
+                        return True
 
 
 class Torre(Peca):
     def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
         super().__init__(cor, nome_casa, tamanho_casas, 4, tabuleiro)
+
+        self.moveu = False
+
+    def mover(self, nome_nova_casa: str) -> None:
+        nova_casa = self.tabuleiro.obter_casa(nome_nova_casa)
+
+        # Movimento vertical
+        if nova_casa['coluna'] == self.casa['coluna'] and nova_casa['linha'] and nova_casa['linha'] != self.casa['linha']:
+            for n in range(min([int(nova_casa['nome'][1]), int(self.casa['nome'][1])]), max([int(nova_casa['nome'][1]), int(self.casa['nome'][1])])):
+                if self.tabuleiro.obter_casa(f'{self.casa['nome'][0]}{n}'):
+                    break
+
+            else:
+                nova_casa['peca'] = self
+                self.casa['peca'] = None
+                self.casa = nova_casa
+
+                self.destino = self.obter_centro_casa(nova_casa)
+                self.moveu = True
+
+                return True
 
 
 class Cavalo(Peca):

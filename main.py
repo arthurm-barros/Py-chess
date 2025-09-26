@@ -46,14 +46,17 @@ while True:
                     if casa_cursor['peca'].cor == jogador_turno:
                         peca_selecionada = casa_cursor['peca']
                     elif peca_selecionada:
-                        peca_selecionada.mover(casa_cursor['nome'])
-                        jogador_turno = 'branco' if jogador_turno == 'preto' else 'preto'
+                        retorno = peca_selecionada.mover(casa_cursor['nome'])
+
+                        if retorno:
+                            jogador_turno = 'branco' if jogador_turno == 'preto' else 'preto'
 
                 elif peca_selecionada:
-                    peca_selecionada.mover(casa_cursor['nome'])
+                    retorno = peca_selecionada.mover(casa_cursor['nome'])
                     peca_selecionada = None
 
-                    jogador_turno = 'branco' if jogador_turno == 'preto' else 'preto'
+                    if retorno:
+                        jogador_turno = 'branco' if jogador_turno == 'preto' else 'preto'
     
     tabuleiro.desenhar()
 
