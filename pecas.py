@@ -22,7 +22,7 @@ class Peca(pygame.sprite.Sprite):
         self.rect.centery = self.casa['posicao'][1] + self.tamanho_casas / 2
 
         self.destino = None
-        self.VELOCIDADE = 8
+        self.VELOCIDADE = 16
         self.obter_centro_casa = lambda casa: (casa['posicao'][0] + self.tamanho_casas / 2, casa['posicao'][1] + self.tamanho_casas / 2)
 
     def update(self) -> None:
@@ -54,6 +54,7 @@ class Peao(Peca):
             # Captura
             if nova_casa['peca']:
                 if nova_casa['linha'] == self.casa['linha'] - 1 and abs(nova_casa['coluna'] - self.casa['coluna']) == 1:
+                    self.casa['peca'] = None
                     nova_casa['peca'].kill()
                     nova_casa['peca'] = self
                     self.casa = nova_casa
@@ -67,6 +68,7 @@ class Peao(Peca):
             else:
                 if nova_casa['coluna'] == self.casa['coluna']:
                     if nova_casa['linha'] == self.casa['linha'] - 1:
+                        self.casa['peca'] = None
                         nova_casa['peca'] = self
                         self.casa = nova_casa
                         
@@ -76,6 +78,7 @@ class Peao(Peca):
                         return True
 
                     elif nova_casa['linha'] == self.casa['linha'] - 2 and not self.moveu:
+                        self.casa['peca'] = None
                         nova_casa['peca'] = self
                         self.casa = nova_casa
                         
@@ -120,6 +123,8 @@ class Peao(Peca):
                         self.moveu = True
 
                         return True
+                    
+        return False
 
 
 class Torre(Peca):
@@ -128,13 +133,13 @@ class Torre(Peca):
 
         self.moveu = False
 
-    def mover(self, nome_nova_casa: str) -> None:
+    def mover(self, nome_nova_casa: str) -> bool:
         nova_casa = self.tabuleiro.obter_casa(nome_nova_casa)
 
         # Movimento vertical
-        if nova_casa['coluna'] == self.casa['coluna'] and nova_casa['linha'] and nova_casa['linha'] != self.casa['linha']:
-            for n in range(min([int(nova_casa['nome'][1]), int(self.casa['nome'][1])]), max([int(nova_casa['nome'][1]), int(self.casa['nome'][1])])):
-                if self.tabuleiro.obter_casa(f'{self.casa['nome'][0]}{n}'):
+        if nova_casa['coluna'] == self.casa['coluna'] and nova_casa['linha'] != self.casa['linha']:
+            for n in range(min([int(nova_casa['nome'][1]), int(self.casa['nome'][1])]) + 1, max([int(nova_casa['nome'][1]), int(self.casa['nome'][1])])):
+                if self.tabuleiro.obter_casa(f'{self.casa['nome'][0]}{n}')['peca']:
                     break
 
             else:
@@ -146,6 +151,25 @@ class Torre(Peca):
                 self.moveu = True
 
                 return True
+            
+        # Movimento horizontal
+        elif nova_casa['linha'] == self.casa['linha'] and nova_casa['coluna'] != self.casa['coluna']:
+            for n in range(min('abcdefgh'.find(nova_casa['nome'][0]) + 1, 'abcdefgh'.find(self.casa['nome'][0]) + 1) + 1,
+                           max('abcdefgh'.find(nova_casa['nome'][0]) + 1, 'abcdefgh'.find(self.casa['nome'][0]) + 1) - 1):
+                if self.tabuleiro.obter_casa(f'{"abcdefgh"[n]}{self.casa['nome'][1]}')['peca']:
+                    break
+
+            else:
+                nova_casa['peca'] = self
+                self.casa['peca'] = None
+                self.casa = nova_casa
+
+                self.destino = self.obter_centro_casa(nova_casa)
+                self.moveu = True
+
+                return True
+            
+        return False
 
 
 class Cavalo(Peca):
