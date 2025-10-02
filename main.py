@@ -63,6 +63,4 @@ while True:
     grupo_sprites.draw(tela)
     grupo_sprites.update()
 
-    jogador_turno = 'branco'
-
     pygame.display.flip()

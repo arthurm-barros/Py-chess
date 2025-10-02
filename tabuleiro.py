@@ -19,7 +19,7 @@ class Tabuleiro:
         self.LINHAS = self.COLUNAS = 8
 
         self.COR1 = pygame.Color(255, 255, 255) # Casas claras
-        self.COR2 = pygame.Color(67, 36, 0) # Casas escuras
+        self.COR2 = pygame.Color(110, 56, 0) # Casas escuras
         self.COR3 = pygame.Color(0, 127, 139) # Casas claras selecionadas
         self.COR4 = pygame.Color(0, 101, 111) # Casas escuras selecionadas
 
