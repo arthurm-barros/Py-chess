@@ -70,18 +70,28 @@ class Peao(Peca):
                 
             else:
                 # En passant
-                for index in list(filter(lambda index: index >= 0, ['abcdefgh'.find(self.casa['nome'][0]) - 1, 'abcdefgh'.find(self.casa['nome'][0])])):
-                    if self.tabuleiro.obter_casa(f'{'abcdefgh'[index]}{int(nova_casa['nome'][1]) - 1}')['peca']:
-                        if self.tabuleiro.obter_casa(f'{'abcdefgh'[index]}{int(nova_casa['nome'][1]) - 1}')['peca'].cor == 'preto':
-                            if abs('abcdefgh'.find(self.casa['nome'][0]) - 'abcdefgh'.find(nova_casa['nome'][0])) == 1:
-                                if nova_casa['coluna'] == self.casa['coluna'] - 1 and nova_casa['nome'][0] == 'abcdefgh'[index]:
-                                    self.casa['peca'] = None
-                                    self.tabuleiro.obter_casa(f'{nova_casa['nome'][0]}{int(nova_casa['nome'][1]) - 1}')['peca'].kill()
-                                    nova_casa['peca'] = self
-                                    self.casa = nova_casa
+                # Para a direita
+                if nova_casa['coluna'] - 1 == self.casa['coluna'] and nova_casa['linha'] == self.casa['linha'] - 1:
+                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa['coluna'] + 2]}{self.casa['linha']}')
+                    if casa_lateral['peca'] and casa_lateral['peca'].cor != self.cor:
+                        casa_lateral['peca'] = None
+                        self.casa = self.tabuleiro.obter_casa(f'{"abcdegh"[self.casa['coluna'] + 2]}{self.casa['linha']}')
 
-                                    self.destino = self.obter_centro_casa(nova_casa)
-                                    return True
+                # Para a esquerda
+                if nova_casa['coluna'] + 1 == self.casa['coluna'] and nova_casa['linha'] == self.casa['linha'] - 1:
+                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa['coluna'] - 1]}{8 - self.casa['linha']}')
+                    if casa_lateral['peca'] and casa_lateral['peca'].cor != self.cor:
+                        casa_lateral['peca'].kill()
+                        casa_lateral['peca'] = None
+
+                        self.casa['peca'] = None
+                        self.casa = self.tabuleiro.obter_casa(f'{"abcdegh"[self.casa['coluna']]}{self.casa['linha']}')
+                        self.casa['peca'] = self
+
+                        self.destino = self.obter_centro_casa(nova_casa)
+                        self.moveu = True
+
+                        return True
 
                 # Lance normal
                 if nova_casa['coluna'] == self.casa['coluna']:
