@@ -1,5 +1,6 @@
 import pygame
 
+
 class Peca(pygame.sprite.Sprite):
     def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, x_imagem: int, tabuleiro) -> None:
         super().__init__()
@@ -40,6 +41,9 @@ class Peca(pygame.sprite.Sprite):
             if self.rect.center == self.destino:
                 self.destino = None
 
+    def atualizar_adr_peoes(self) -> None:
+        for peca in list(filter(lambda peca: isinstance(peca, Peao), self.tabuleiro.pecas)):
+            peca.avanco_duplo_recente = False
 
 class Peao(Peca):
     def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
@@ -66,35 +70,54 @@ class Peao(Peca):
                     if self.casa['nome'][1] == '8':
                         self.promover(Dama)
 
+                    self.atualizar_adr_peoes()
+                    self.atualizar_adr_peoes()
+                    self.avanco_duplo_recente = False
+
                     return True
                 
             else:
                 # En passant
                 # Para a direita
                 if nova_casa['coluna'] - 1 == self.casa['coluna'] and nova_casa['linha'] == self.casa['linha'] - 1:
-                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa['coluna'] + 2]}{self.casa['linha']}')
-                    if casa_lateral['peca'] and casa_lateral['peca'].cor != self.cor:
-                        casa_lateral['peca'] = None
-                        self.casa = self.tabuleiro.obter_casa(f'{"abcdegh"[self.casa['coluna'] + 2]}{self.casa['linha']}')
-
-                # Para a esquerda
-                if nova_casa['coluna'] + 1 == self.casa['coluna'] and nova_casa['linha'] == self.casa['linha'] - 1:
-                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa['coluna'] - 1]}{8 - self.casa['linha']}')
-                    if casa_lateral['peca'] and casa_lateral['peca'].cor != self.cor:
+                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa['coluna'] + 1]}{8 - self.casa['linha']}')
+                    if casa_lateral['peca'] and casa_lateral['peca'].cor != self.cor and casa_lateral['peca'].avanco_duplo_recente:
                         casa_lateral['peca'].kill()
                         casa_lateral['peca'] = None
 
                         self.casa['peca'] = None
-                        self.casa = self.tabuleiro.obter_casa(f'{"abcdegh"[self.casa['coluna']]}{self.casa['linha']}')
+                        nova_casa['peca'] = self
+                        self.casa = nova_casa
+
+                        self.destino = self.obter_centro_casa(self.casa)
+                        self.moveu = True
+
+                        self.atualizar_adr_peoes()
+                        self.avanco_duplo_recente = False
+
+                        return True
+
+                # Para a esquerda
+                if nova_casa['coluna'] + 1 == self.casa['coluna'] and nova_casa['linha'] == self.casa['linha'] - 1:
+                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa['coluna'] - 1]}{8 - self.casa['linha']}')
+                    if casa_lateral['peca'] and casa_lateral['peca'].cor != self.cor and casa_lateral['peca'].avanco_duplo_recente:
+                        casa_lateral['peca'].kill()
+                        casa_lateral['peca'] = None
+
+                        self.casa['peca'] = None
+                        self.casa = nova_casa
                         self.casa['peca'] = self
 
                         self.destino = self.obter_centro_casa(nova_casa)
                         self.moveu = True
 
+                        self.atualizar_adr_peoes()
+                        self.avanco_duplo_recente = False
+
                         return True
 
-                # Lance normal
                 if nova_casa['coluna'] == self.casa['coluna']:
+                    # Lance normal
                     if nova_casa['linha'] == self.casa['linha'] - 1:
                         self.casa['peca'] = None
                         nova_casa['peca'] = self
@@ -106,8 +129,12 @@ class Peao(Peca):
                         if self.casa['nome'][1] == '8':
                             self.promover(Dama)
 
+                        self.atualizar_adr_peoes()
+                        self.avanco_duplo_recente = False
+
                         return True
 
+                    # Avanço de duas casas
                     elif nova_casa['linha'] == self.casa['linha'] - 2 and not self.moveu:
                         self.casa['peca'] = None
                         nova_casa['peca'] = self
@@ -119,10 +146,13 @@ class Peao(Peca):
                         if self.casa['nome'][1] == '8':
                             self.promover(Dama)
 
+                        self.atualizar_adr_peoes()
+                        self.avanco_duplo_recente = True
+
                         return True
 
         elif self.cor == 'preto':
-            # Captura
+            # Captura normal
             if nova_casa['peca']:
                 if nova_casa['linha'] == self.casa['linha'] + 1 and abs(nova_casa['coluna'] - self.casa['coluna']) == 1:
                     nova_casa['peca'].kill()
@@ -136,10 +166,52 @@ class Peao(Peca):
                     if self.casa['nome'][1] == '1':
                         self.promover(Dama)
 
+                    self.atualizar_adr_peoes()
+                    self.avanco_duplo_recente = False
+
                     return True
 
-            # Lance normal
             else:
+                # En passant
+                # Para a direita
+                if nova_casa['coluna'] - 1 == self.casa['coluna'] and nova_casa['linha'] == self.casa['linha'] + 1:
+                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa['coluna'] + 1]}{8 - self.casa['linha']}')
+                    if casa_lateral['peca'] and casa_lateral['peca'].cor != self.cor and casa_lateral['peca'].avanco_duplo_recente:
+                        casa_lateral['peca'].kill()
+                        casa_lateral['peca'] = None
+
+                        self.casa['peca'] = None
+                        nova_casa['peca'] = self
+                        self.casa = nova_casa
+
+                        self.destino = self.obter_centro_casa(self.casa)
+                        self.moveu = True
+
+                        self.atualizar_adr_peoes()
+                        self.avanco_duplo_recente = False
+
+                        return True
+
+                # Para a esquerda
+                if nova_casa['coluna'] + 1 == self.casa['coluna'] and nova_casa['linha'] == self.casa['linha'] + 1:
+                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa['coluna'] - 1]}{8 - self.casa['linha']}')
+                    if casa_lateral['peca'] and casa_lateral['peca'].cor != self.cor and casa_lateral['peca'].avanco_duplo_recente:
+                        casa_lateral['peca'].kill()
+                        casa_lateral['peca'] = None
+
+                        self.casa['peca'] = None
+                        self.casa = nova_casa
+                        self.casa['peca'] = self
+
+                        self.destino = self.obter_centro_casa(nova_casa)
+                        self.moveu = True
+
+                        self.atualizar_adr_peoes()
+                        self.avanco_duplo_recente = False
+
+                        return True
+
+                # Lance normal
                 if nova_casa['coluna'] == self.casa['coluna']:
                     if nova_casa['linha'] == self.casa['linha'] + 1:
                         nova_casa['peca'] = self
@@ -152,8 +224,12 @@ class Peao(Peca):
                         if self.casa['nome'][1] == '1':
                             self.promover(Dama)
 
+                        self.atualizar_adr_peoes()
+                        self.avanco_duplo_recente = False
+
                         return True
 
+                    # Avanço de duas casas
                     elif nova_casa['linha'] == self.casa['linha'] + 2 and not self.moveu:
                         nova_casa['peca'] = self
                         self.casa['peca'] = None
@@ -164,6 +240,9 @@ class Peao(Peca):
 
                         if self.casa['nome'][1] == '1':
                             self.promover(Dama)
+
+                        self.atualizar_adr_peoes()
+                        self.avanco_duplo_recente = True
 
                         return True
                     
@@ -241,3 +320,5 @@ class Dama(Peca):
 class Rei(Peca):
     def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
         super().__init__(cor, nome_casa, tamanho_casas, 0, tabuleiro)
+
+        self.moveu = self.em_xeque = False 
