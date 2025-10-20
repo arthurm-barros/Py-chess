@@ -1,12 +1,4 @@
 import pygame
-from pecas import (
-    Peao,
-    Torre,
-    Cavalo,
-    Bispo,
-    Dama,
-    Rei
-)
 
 class Tabuleiro:
     def __init__(self, tamanho: int, tela: pygame.Surface, grupo_sprites: pygame.sprite.Group) -> None:
