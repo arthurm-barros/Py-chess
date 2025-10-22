@@ -2,7 +2,7 @@ from .peca import Peca
 
 class Peao(Peca):
     def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tabuleiro) -> None:
-        super().__init__(cor, nome_casa, tamanho_casas, 5, tabuleiro)
+        super().__init__(cor, nome_casa, tamanho_casas, 'peao', tabuleiro)
 
         self.moveu = False
         self.avanco_duplo_recente = False

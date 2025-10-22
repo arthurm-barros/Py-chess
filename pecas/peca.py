@@ -1,8 +1,7 @@
 import pygame
 
-
 class Peca(pygame.sprite.Sprite):
-    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, x_imagem: int, tabuleiro) -> None:
+    def __init__(self, cor: str, nome_casa: str, tamanho_casas: int, tipo: str, tabuleiro) -> None:
         super().__init__()
 
         self.cor = cor
@@ -14,9 +13,12 @@ class Peca(pygame.sprite.Sprite):
         self.casa = self.tabuleiro.obter_casa(nome_casa)
         self.casa['peca'] = self
 
-        self.conjunto_imagens = pygame.image.load('imagens.png')
-        self.image = self.conjunto_imagens.subsurface((33 * x_imagem, ['branco', 'preto'].index(self.cor) * 33), (33, 33))
-        self.image = pygame.transform.scale(self.image, (54, 54))
+        if self.cor == 'branco':
+            caminho_imagem = f'imagens/{tipo}.png'
+        else:
+            caminho_imagem = f'imagens/{tipo}_p.png'
+
+        self.image = pygame.image.load(caminho_imagem)
 
         self.rect = self.image.get_rect()
         self.rect.centerx = self.casa['posicao'][0] + self.tamanho_casas / 2
