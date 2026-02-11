@@ -12,7 +12,7 @@ class Torre(Peca):
         # Movimento vertical
         if nova_casa['coluna'] == self.casa['coluna'] and nova_casa['linha'] != self.casa['linha']:
             for n in range(min([int(nova_casa['nome'][1]), int(self.casa['nome'][1])]) + 1, max([int(nova_casa['nome'][1]), int(self.casa['nome'][1])])):
-                if self.tabuleiro.obter_casa(f'{self.casa['nome'][0]}{n}')['peca']:
+                if self.tabuleiro.obter_casa(f'{self.casa["nome"][0]}{n}')['peca']:
                     break
 
             else:
@@ -30,7 +30,7 @@ class Torre(Peca):
         elif nova_casa['linha'] == self.casa['linha'] and nova_casa['coluna'] != self.casa['coluna']:
             for n in range(min('abcdefgh'.find(nova_casa['nome'][0]) + 1, 'abcdefgh'.find(self.casa['nome'][0]) + 1) + 1,
                            max('abcdefgh'.find(nova_casa['nome'][0]) + 1, 'abcdefgh'.find(self.casa['nome'][0]) + 1)):
-                if self.tabuleiro.obter_casa(f'{"abcdefgh"[n - 1]}{self.casa['nome'][1]}')['peca']:
+                if self.tabuleiro.obter_casa(f'{"abcdefgh"[n - 1]}{self.casa["nome"][1]}')['peca']:
                     break
 
             else:

@@ -35,7 +35,7 @@ class Peao(Peca):
                 # En passant
                 # Para a direita
                 if nova_casa['coluna'] - 1 == self.casa['coluna'] and nova_casa['linha'] == self.casa['linha'] - 1:
-                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa['coluna'] + 1]}{8 - self.casa['linha']}')
+                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa["coluna"] + 1]}{8 - self.casa["linha"]}')
                     if casa_lateral['peca'] and casa_lateral['peca'].cor != self.cor and casa_lateral['peca'].avanco_duplo_recente:
                         casa_lateral['peca'].kill()
                         casa_lateral['peca'] = None
@@ -54,7 +54,7 @@ class Peao(Peca):
 
                 # Para a esquerda
                 if nova_casa['coluna'] + 1 == self.casa['coluna'] and nova_casa['linha'] == self.casa['linha'] - 1:
-                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa['coluna'] - 1]}{8 - self.casa['linha']}')
+                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa["coluna"] - 1]}{8 - self.casa["linha"]}')
                     if casa_lateral['peca'] and casa_lateral['peca'].cor != self.cor and casa_lateral['peca'].avanco_duplo_recente:
                         casa_lateral['peca'].kill()
                         casa_lateral['peca'] = None
@@ -130,7 +130,7 @@ class Peao(Peca):
                 # En passant
                 # Para a direita
                 if nova_casa['coluna'] - 1 == self.casa['coluna'] and nova_casa['linha'] == self.casa['linha'] + 1:
-                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa['coluna'] + 1]}{8 - self.casa['linha']}')
+                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa["coluna"] + 1]}{8 - self.casa["linha"]}')
                     if casa_lateral['peca'] and casa_lateral['peca'].cor != self.cor and casa_lateral['peca'].avanco_duplo_recente:
                         casa_lateral['peca'].kill()
                         casa_lateral['peca'] = None
@@ -149,7 +149,7 @@ class Peao(Peca):
 
                 # Para a esquerda
                 if nova_casa['coluna'] + 1 == self.casa['coluna'] and nova_casa['linha'] == self.casa['linha'] + 1:
-                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa['coluna'] - 1]}{8 - self.casa['linha']}')
+                    casa_lateral = self.tabuleiro.obter_casa(f'{"abcdefgh"[self.casa["coluna"] - 1]}{8 - self.casa["linha"]}')
                     if casa_lateral['peca'] and casa_lateral['peca'].cor != self.cor and casa_lateral['peca'].avanco_duplo_recente:
                         casa_lateral['peca'].kill()
                         casa_lateral['peca'] = None
