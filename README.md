@@ -1,5 +1,5 @@
 # Py-chess
+Repositório referente a um miniprojeto da disciplina *Programação Orientada a Objetos*, ministrada pelo professor Max Miller da Silveira.
 
 Créditos:
-- https://chess.com
-- https://lichess.org
+[Chess.com](https://chess.com)
